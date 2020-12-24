@@ -49,10 +49,13 @@
 
 教材で教えない機能に関しては、Scaffold 等を使って実装してください。解説する必要もありません。
 
-#### Laravel を使う場合
+#### Laravel の場合
 Laravel の場合、 [Laravel-Generator](https://github.com/InfyOmLabs/laravel-generator) を使うと、簡単にCRUDの機能実装ができます。
 
 ※ 検証中
+
+#### Rails の場合
+Rails の場合、Rails に標準で搭載されている Scaffold を使ってください。
 
 
 ## 教材の章構成
