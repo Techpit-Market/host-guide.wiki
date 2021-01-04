@@ -7,7 +7,7 @@
 ## 使い方
 
 
-###1. Laravel-Generatorのインストール
+### 1. Laravel-Generatorのインストール
 1.新しくプロジェクトを作成する場合
 
 2. 既存のLaravelプロジェクトに組み込む場合
