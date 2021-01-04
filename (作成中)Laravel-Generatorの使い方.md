@@ -2,15 +2,16 @@
 
 [InfyOmLabs](https://www.infyom.com/open-source)
 
-## Laravel Generator
+# Laravel Generator
 
-## 使い方
+# 使い方
 
 
-### 1. Laravel-Generatorのインストール
-1.新しくプロジェクトを作成する場合
+## 1. Laravel-Generatorのインストール
 
-2. 既存のLaravelプロジェクトに組み込む場合
+### 1.新しくプロジェクトを作成する場合
+
+### 2. 既存のLaravelプロジェクトに組み込む場合
 
 *composer.json*に以下の3行を追加します。
 ```
@@ -31,12 +32,14 @@ InfyOmLabsには3つのテンプレートがあります。詳細は以下を参
 
 
 
-### 2. CLUDを作成する前の準備
-1. LaravelUIのインストール
+## 2. CLUDを作成する前の準備
 
-2. DBの起動
+### 1. LaravelUIのインストール
 
-### 3. CLUDの作成方法
+### 2. DBの起動
+
+## 3. CLUDの作成方法
+
 以下のようなコマンドで、CRUDを作成することができます。
 ```
 php artisan infyom:scaffold <モデル名>
