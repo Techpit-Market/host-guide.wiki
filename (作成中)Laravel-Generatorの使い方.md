@@ -2,10 +2,7 @@
 
 [InfyOmLabs](https://www.infyom.com/open-source)
 
-# Laravel Generator
-
-# 使い方
-
+## Laravel Generatorの使い方
 
 ## 1. Laravel-Generatorのインストール
 
