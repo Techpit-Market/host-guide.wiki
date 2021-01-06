@@ -1,6 +1,6 @@
-本ページでは、[Laravel-Generator](https://www.infyom.com/open-source)の使い方を記載しています。
+# Laravel Generatorの使い方
 
-## Laravel Generatorの使い方
+本ページでは、[Laravel-Generator](https://www.infyom.com/open-source)の使い方を記載しています。
 
 ## 1. Laravel-Generatorのインストール
 
