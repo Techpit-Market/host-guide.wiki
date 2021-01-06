@@ -124,12 +124,19 @@ php artisan infyom:scaffold Tasks
 
   Field: (name db_type html_type options) []:
  > exit
-
- Do you want to migrate database? [y|N] (yes/no) [no]:
- > y
 ```
 
-以上でCRUDの作成は完了です。
+最後に、`migrate`するかを聞かれるので、`y`を入力します。
+```
+Do you want to migrate database? [y|N] (yes/no) [no]:
+ > y
+
+Migrating: 2021_01_06_141957_create_tasks_table
+Migrated:  2021_01_06_141957_create_tasks_table (22.51ms)
+Generating autoload files
+```
+
+上記の表に表示されれば、CRUDの作成は完了です。
 
 ## 4. トラブルシューティング
 
