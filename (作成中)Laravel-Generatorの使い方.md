@@ -6,36 +6,34 @@
 
 ## 1. Laravel-Generatorのインストール
 
-### 1.新しくプロジェクトを作成する場合
-
-### 2. 既存のLaravelプロジェクトに組み込む場合
-
-*composer.json*に以下の3行を追加します。
+### 1.プロジェクトのインストール
 ```
-"require":{
-        "infyomlabs/laravel-generator": "8.0.x-dev", 
-        "laravelcollective/html": "^6.2",
-        "infyomlabs/adminlte-templates": "8.0.x-dev"
-}
+git clone https://github.com/InfyOmLabs/adminlte-generatorgit clone https://github.com/InfyOmLabs/adminlte-generator
+cd adminlte-generator 
+```
+### 2. 設定
+```
+cp .env.example .env
+composer install
+php artisan key:generatephp artisan key:generate
 ```
 
-ここでは最も多く使われている[AdminLTE Templates](https://github.com/InfyOmLabs/adminlte-templates)を使用します（3行目）。
-
-InfyOmLabsには3つのテンプレートがあります。詳細は以下を参照してください。
-- [AdminLTE Templates](https://github.com/InfyOmLabs/adminlte-templates)
-- [Stisla Templates](https://github.com/InfyOmLabs/stisla-templates)
-- [CoreUI Templates](https://github.com/InfyOmLabs/coreui-templates)
-※特に事情がない限り、`AdminLTE Templates`で問題ありません。
-
-
+### 3. 
 
 ## 2. CLUDを作成する前の準備
 
 ### 1. LaravelUIのインストール
+LaravelUIのインストールを行います。
+※Laravelのバージョンによってインストールするバージョンが異なりますので、注意してください。
+| LaravelUI | Laravel |
+|---- |----|
+| [1.x](https://github.com/laravel/ui/tree/1.x) | 5.8, 6.x |
+| [2.x](https://github.com/laravel/ui/tree/2.x) | 7.x |
+| [3.x](https://github.com/laravel/ui/tree/3.x) | 8.x |
 
 ### 2. DBの起動
 
-## 3. CLUDの作成方法
+## 3. CLUDの作成方法(ToDoアプリ)
 
 以下のようなコマンドで、CRUDを作成することができます。
 ```
