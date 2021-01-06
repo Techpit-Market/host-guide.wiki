@@ -72,8 +72,7 @@ php artisan infyom:scaffold <モデル名>
   - カラム名
   - DBのタイプ
      - `integer`, `string`など
-  - [HTMLのタイプ](https://www.infyom.com/open-source/
-    laravelgenerator/docs/8.0/fields-input-guide)
+  - [HTMLのタイプ](https://www.infyom.com/open-source/laravelgenerator/docs/8.0/fields-input-guide)
     - `text`,`textarea`など
 - [バリデーション](https://infyom.com/open-source/laravelgenerator/docs/7.0/getting-started#validations)
   - `required`,`numeric`など
