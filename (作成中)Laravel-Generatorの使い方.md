@@ -4,7 +4,7 @@
 
 ## 1. Laravel-Generatorのインストール
 
-### 1.プロジェクトのインストール
+### 1. プロジェクトのインストール
 ```
 git clone https://github.com/InfyOmLabs/adminlte-generator
 cd adminlte-generator
