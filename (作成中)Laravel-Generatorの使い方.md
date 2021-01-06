@@ -23,10 +23,10 @@ php artisan key:generate
 'locale' => 'ja', //83行目
 ```
 
-## 2. DBの起動
+## 2. データベースの起動と作成
 
 DBを起動する前に、MySQLのバージョンを確認しましょう。
-Laravel Generatorを使用するために、MySQLのバージョンを`5.7.7`以上にする必要があります。
+Laravel Generatorを使用するためには、MySQLのバージョンを`5.7.7`以上にする必要があります。
 
 ```
 mysqld --version
@@ -52,7 +52,7 @@ sudo yum -y install mysql57-server mysql57
 sudo service mysqld start
 ```
 
-最後に、データベースを作成します。`.env`ファイルに記載されているデータベースを作成します。
+最後に、データベースを作成します。`.env`ファイルの`DB_DATABASE`に記載されているデータベースを作成します。
 
 ※デフォルトでは`laravel8`となっています。
 
@@ -62,7 +62,7 @@ sudo mysql --user="root" -e "CREATE DATABASE laravel8"
 
 ## 3. CLUDの作成方法
 
-以下のようなコマンドで、CRUDを作成することができます。
+こちらのコマンドで、CRUDを作成することができます。
 ```
 php artisan infyom:scaffold <モデル名>
 ```
