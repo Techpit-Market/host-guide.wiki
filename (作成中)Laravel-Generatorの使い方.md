@@ -1,6 +1,4 @@
-本ページでは、**InfyOmLabs**の使い方を記載しています。
-
-[InfyOmLabs](https://www.infyom.com/open-source)
+本ページでは、[Laravel-Generator](https://www.infyom.com/open-source)の使い方を記載しています。
 
 ## Laravel Generatorの使い方
 
@@ -8,40 +6,142 @@
 
 ### 1.プロジェクトのインストール
 ```
-git clone https://github.com/InfyOmLabs/adminlte-generatorgit clone https://github.com/InfyOmLabs/adminlte-generator
-cd adminlte-generator 
+git clone https://github.com/InfyOmLabs/adminlte-generator
+cd adminlte-generator
 ```
 ### 2. 設定
 ```
 cp .env.example .env
 composer install
-php artisan key:generatephp artisan key:generate
+php artisan key:generate
+```
+タイムゾーンと言語の設定を変更します。
+
+*config/app.php*
+```php
+'timezone' => 'Asia/Tokyo', //70行目
+'locale' => 'ja', //83行目
 ```
 
-### 3. 
+### 3. バージョンの確認
+```
+php artisan --version
+Laravel Framework 8.21.0
+```
 
-## 2. CLUDを作成する前の準備
+## 2. DBの起動
 
-### 1. LaravelUIのインストール
-LaravelUIのインストールを行います。
-※Laravelのバージョンによってインストールするバージョンが異なりますので、注意してください。
-| LaravelUI | Laravel |
-|---- |----|
-| [1.x](https://github.com/laravel/ui/tree/1.x) | 5.8, 6.x |
-| [2.x](https://github.com/laravel/ui/tree/2.x) | 7.x |
-| [3.x](https://github.com/laravel/ui/tree/3.x) | 8.x |
+Laravel Generatorを使用するために、MySQLのバージョンを`5.7.7`以上にしてください。
 
-### 2. DBの起動
+```
+mysqld --version
+mysqld  Ver 5.7.31 for Linux on x86_64 (MySQL Community Server (GPL))
+```
 
-## 3. CLUDの作成方法(ToDoアプリ)
+### MySQLのバージョン変更方法
+
+1. MySQLのアンインストール
+```
+sudo yum -y erase mysql-config mysql55-server mysql55-libs mysql55
+```
+
+2. MySQLのインストール
+```
+sudo yum -y install mysql57-server mysql57
+```
+
+### MySQLの起動
+
+以下のコマンドでデータベースを起動します。
+```
+sudo service mysqld start
+```
+
+最後に、データベースを作成します。`.env`ファイルに記載されているデータベースを作成します。
+
+※デフォルトでは`laravel8`となっています。
+
+```
+sudo mysql --user="root" -e "CREATE DATABASE laravel8"
+```
+
+## 3. CLUDの作成方法
 
 以下のようなコマンドで、CRUDを作成することができます。
 ```
 php artisan infyom:scaffold <モデル名>
 ```
-その後、以下の項目を入力していきます。
-- カラム名
-- DBのタイプ
-- HTMLのタイプ
 
-また、validationに関しても入力する必要があります。
+その後、以下の項目を入力していきます。
+- [フィールド](https://infyom.com/open-source/laravelgenerator/docs/7.0/getting-started#field-inputs)
+  - カラム名
+  - DBのタイプ
+     - `integer`, `string`など
+  - [HTMLのタイプ](https://www.infyom.com/open-source/
+    laravelgenerator/docs/8.0/fields-input-guide)
+    - `text`,`textarea`など
+- [バリデーション](https://infyom.com/open-source/laravelgenerator/docs/7.0/getting-started#validations)
+  - `required`,`numeric`など
+
+
+### フィールドを入力する構文
+```
+ <カラム名> <型>:<修飾子> <HTMLのタイプ> [options]
+```
+
+### バリデーションを入力する構文
+```
+<条件1>|<条件2>
+```
+
+### 入力例（ToDoアプリ）
+
+実際にCRUDを作成していきます。
+```
+php artisan infyom:scaffold Tasks
+```
+
+ここでは、以下のようなテーブルを作成します。
+|カラム名|データ型|バリデーション|
+|:---|:---|:---|
+|title|string|必須 、20文字以内|
+|body|text|100文字以内|
+|due_date|date||
+
+
+```
+  Field: (name db_type html_type options) []:
+ > title string:unique text
+
+  Enter validations:  []:
+ > required|max:20
+
+ Field: (name db_type html_type options) []:
+ > body string textarea
+
+  Enter validations:  []:
+ > max:100
+
+   Field: (name db_type html_type options) []:
+ > due_date date date
+
+  Enter validations:  []:
+ > 
+
+  Field: (name db_type html_type options) []:
+ > exit
+
+ Do you want to migrate database? [y|N] (yes/no) [no]:
+ > y
+```
+
+以上でCRUDの作成は完了です。
+
+## 4. トラブルシューティング
+
+Cloud9で実装を進める場合、`http`だと正常に動作しないため、以下のコードを追加してください。
+
+*route/web.php*
+```
+URL::forceScheme('https');
+```
