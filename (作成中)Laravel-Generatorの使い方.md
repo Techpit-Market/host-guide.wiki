@@ -23,15 +23,10 @@ php artisan key:generate
 'locale' => 'ja', //83行目
 ```
 
-### 3. バージョンの確認
-```
-php artisan --version
-Laravel Framework 8.21.0
-```
-
 ## 2. DBの起動
 
-Laravel Generatorを使用するために、MySQLのバージョンを`5.7.7`以上にしてください。
+DBを起動する前に、MySQLのバージョンを確認しましょう。
+Laravel Generatorを使用するために、MySQLのバージョンを`5.7.7`以上にする必要があります。
 
 ```
 mysqld --version
