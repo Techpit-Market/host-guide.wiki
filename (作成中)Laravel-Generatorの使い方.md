@@ -113,10 +113,10 @@ php artisan infyom:scaffold Tasks
  > required|max:20
 
  Field: (name db_type html_type options) []:
- > body string textarea
+ > body string:nullable textarea
 
   Enter validations:  []:
- > max:100
+ >　max:100
 
    Field: (name db_type html_type options) []:
  > due_date date date
@@ -140,7 +140,24 @@ Generating autoload files
 
 上記の表に表示されれば、CRUDの作成は完了です。
 
-## 4. トラブルシューティング
+## 4. 動作確認
+Laravelアプリケーションを起動します。
+```console
+php artisan serve --port=8080
+```
+http://localhost:8080/tasks にアクセスしてください。
+
+![image](https://i.gyazo.com/89b7d8f8ccff730d170f07789c07c40c.png)
+
+それでは、実際にデータを入力していきます。
+
+`Add New`をクリックして、タスクを登録しましょう。
+
+![image](https://i.gyazo.com/ec3b97fa1547350607b4251492c5c11d.png)
+
+以下の画像のように、登録されたデータが表示されれば正常に動作しています。
+
+## 5. トラブルシューティング
 
 Cloud9で実装を進める場合、`http`ですと正常に動作しないため、以下のコードを追加してください。
 
@@ -148,3 +165,5 @@ Cloud9で実装を進める場合、`http`ですと正常に動作しないた�
 ```php:route/web.php
 URL::forceScheme('https');
 ```
+
+以上でLaravel Generatorの使い方は終わりです。
