@@ -5,12 +5,12 @@
 ## 1. Laravel-Generatorのインストール
 
 ### 1. プロジェクトのインストール
-```
+```console
 git clone https://github.com/InfyOmLabs/adminlte-generator
 cd adminlte-generator
 ```
 ### 2. 設定
-```
+```console
 cp .env.example .env
 composer install
 php artisan key:generate
@@ -18,17 +18,19 @@ php artisan key:generate
 タイムゾーンと言語の設定を変更します。
 
 *config/app.php*
-```php
+```php:config/app.php
 'timezone' => 'Asia/Tokyo', //70行目
 'locale' => 'ja', //83行目
 ```
 
 ## 2. データベースの起動と作成
 
-DBを起動する前に、MySQLのバージョンを確認しましょう。
+Laravel-Generatorではデフォルトのデータベースが**MySQL**となっています。
+
+DBを起動する前に、インストールされているMySQLのバージョンを確認しましょう。
 Laravel Generatorを使用するためには、MySQLのバージョンを`5.7.7`以上にする必要があります。
 
-```
+```console
 mysqld --version
 mysqld  Ver 5.7.31 for Linux on x86_64 (MySQL Community Server (GPL))
 ```
@@ -36,19 +38,19 @@ mysqld  Ver 5.7.31 for Linux on x86_64 (MySQL Community Server (GPL))
 ### MySQLのバージョン変更方法
 
 1. MySQLのアンインストール
-```
+```console
 sudo yum -y erase mysql-config mysql55-server mysql55-libs mysql55
 ```
 
 2. MySQLのインストール
-```
+```console
 sudo yum -y install mysql57-server mysql57
 ```
 
 ### MySQLの起動
 
 以下のコマンドでデータベースを起動します。
-```
+```console
 sudo service mysqld start
 ```
 
@@ -56,14 +58,14 @@ sudo service mysqld start
 
 ※デフォルトでは`laravel8`となっています。
 
-```
+```console
 sudo mysql --user="root" -e "CREATE DATABASE laravel8"
 ```
 
 ## 3. CLUDの作成方法
 
 こちらのコマンドで、CRUDを作成することができます。
-```
+```console
 php artisan infyom:scaffold <モデル名>
 ```
 
@@ -79,19 +81,19 @@ php artisan infyom:scaffold <モデル名>
 
 
 **フィールドを入力する構文**
-```
+```console
  <カラム名> <型>:<修飾子> <HTMLのタイプ> [options]
 ```
 
 **バリデーションを入力する構文**
-```
+```console
 <条件1>|<条件2>
 ```
 
 ### 入力例（ToDoアプリ）
 
 実際にCRUDを作成していきます。
-```
+```console
 php artisan infyom:scaffold Tasks
 ```
 
@@ -103,7 +105,7 @@ php artisan infyom:scaffold Tasks
 |due_date|date||
 
 
-```
+```console
   Field: (name db_type html_type options) []:
  > title string:unique text
 
@@ -127,7 +129,7 @@ php artisan infyom:scaffold Tasks
 ```
 
 最後に、`migrate`するかを聞かれるので、`y`を入力します。
-```
+```console
 Do you want to migrate database? [y|N] (yes/no) [no]:
  > y
 
@@ -143,6 +145,6 @@ Generating autoload files
 Cloud9で実装を進める場合、`http`ですと正常に動作しないため、以下のコードを追加してください。
 
 *route/web.php*
-```
+```php:route/web.php
 URL::forceScheme('https');
 ```
