@@ -6,7 +6,7 @@
 
 ### 1. プロジェクトのインストール
 ```console
-git clone https://github.com/InfyOmLabs/adminlte-generator
+git clone -b 6.0 https://github.com/InfyOmLabs/adminlte-generator
 cd adminlte-generator
 ```
 ### 2. 設定
@@ -56,10 +56,10 @@ sudo service mysqld start
 
 最後に、データベースを作成します。`.env`ファイルの`DB_DATABASE`に記載されているデータベースを作成します。
 
-※デフォルトでは`laravel8`となっています。
+※デフォルトでは`generator`となっています。
 
 ```console
-sudo mysql --user="root" -e "CREATE DATABASE laravel8"
+sudo mysql --user="root" -e "CREATE DATABASE generator"
 ```
 
 ## 3. CLUDの作成方法
