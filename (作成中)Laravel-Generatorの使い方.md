@@ -14,7 +14,7 @@ Laravel-Generatorを使用するためには、テンプレートを使用する
 ### 1. プロジェクトのインストール
 リポジトリをクローンします。
 
-・`coreui-generatorの場合
+・`coreui-generator`の場合
 
 ```console
 git clone -b 6.0 https://github.com/InfyOmLabs/coreui-generator
@@ -158,6 +158,14 @@ Generating autoload files
 
 上記の表に表示されれば、CRUDの作成は完了です。
 
+※`coreui-generator`を使用している場合、userの認証機能が実装されていないため、一部コードの修正が必要になります。
+
+`resources/views/layouts/app.blade.php`の以下の行を削除してください。
+
+```diff
+- {!! Auth::user()->name !!} //45行目 この行を削除
+```
+
 ## 4. 動作確認
 Laravelアプリケーションを起動します。
 ```console
@@ -165,15 +173,23 @@ php artisan serve --port=8080
 ```
 http://localhost:8080/tasks にアクセスしてください。
 
-![image](https://i.gyazo.com/89b7d8f8ccff730d170f07789c07c40c.png)
+※以下の画像は`coreui-generator`を使用した際のものです。`adminlte-generator`を使用した時とは若干UIが異なります。
+
+![image](https://i.gyazo.com/798528a5707fcb437867cc1ec1e6aaeb.png)
 
 それでは、実際にデータを入力していきます。
 
-`Add New`をクリックして、タスクを登録しましょう。
+右上の「＋」をクリックして、タスクを登録しましょう。
 
-![image](https://i.gyazo.com/ec3b97fa1547350607b4251492c5c11d.png)
+![image](https://i.gyazo.com/de924a5005dcad1c37ee91f04a617aea.png)
+
+![image](https://i.gyazo.com/7b12b2e5bbd46f5a89bb211f444e6b0a.png)
 
 以下の画像のように、登録されたデータが表示されれば正常に動作しています。
+
+![image](https://i.gyazo.com/a07efbcd1c94012b1fa77eb390a0f54f.png)
+
+同様に、タスクの**修正**や**削除**もできるか試してみましょう。
 
 ## 5. トラブルシューティング
 
