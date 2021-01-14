@@ -7,6 +7,7 @@ Laravel-Generatorを使用するためには、テンプレートを使用する
 |:---|:---|
 |[adminlte-templates](https://github.com/InfyOmLabs/adminlte-templates)|認証系の機能が備わっているテンプレート|
 |[coreui-generator](https://github.com/InfyOmLabs/coreui-generator)|基本機能のUIが備わったテンプレート|
+
 ※2021年現在`adminlte-templates`の`6.0`が削除されています。`adminlte-templates`の`8.0`を使用するか、`coreui-generator`の`6.0`を使用してください。
 
 ## 1. Laravel-Generatorのインストール
