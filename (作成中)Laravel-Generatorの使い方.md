@@ -10,7 +10,7 @@ Laravel-Generatorを使用するためには、テンプレートを使用する
 
 **認証機能が必要な場合は、`adminlte-templates`、必要ない場合は`coreui-generator`を使用してください。**
 
-※2021年現在`adminlte-templates`の`6.0`が削除されています。`adminlte-templates`の`8.0`を使用するか、`coreui-generator`の`6.0`を使用してください。
+※2021年現在TechpitではLaravel6.0の仕様を推奨していますが、`adminlte-templates`の`6.0`が削除されています。`adminlte-templates`の`8.0`を使用するか、`coreui-generator`の`6.0`を使用してください。
 
 ## 1. Laravel-Generatorのインストール
 
